@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class Reunion 2025 — Together Again</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDF6EC;
+    --warm-white: #FFFBF5;
+    --gold: #C8973A;
+    --gold-light: #E8C07A;
+    --gold-dark: #8B6520;
+    --brown: #3D2B1F;
+    --brown-mid: #6B4C35;
+    --brown-light: #A87B5A;
+    --rust: #B85C38;
+    --sage: #6B7B5E;
+    --ink: #1E1410;
+    --text-muted: #7A6355;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    overflow-x: hidden;
+  }
+
+  /* ─── GRAIN OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(253, 246, 236, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200, 151, 58, 0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--gold-dark);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brown-mid);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--warm-white) !important;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-weight: 500 !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-dark); color: var(--warm-white) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 20%, rgba(200,151,58,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(184,92,56,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 50% at 80% 70%, rgba(107,123,94,0.06) 0%, transparent 50%);
+  }
+
+  .hero-ornament {
+    width: 180px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 28px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.2rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--brown);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: var(--brown-light);
+    margin-bottom: 12px;
+  }
+
+  .hero-meta {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+  .hero-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold-light); }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--warm-white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover { background: var(--gold-dark); transform: translateY(-1px); }
+
+  .btn-outline {
+    display: inline-block;
+    background: transparent;
+    color: var(--brown);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 15px 36px;
+    border-radius: 4px;
+    text-decoration: none;
+    border: 1px solid var(--brown-light);
+    transition: border-color 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ─── COUNTDOWN ─── */
+  .countdown-section {
+    background: var(--brown);
+    padding: 56px 24px;
+    text-align: center;
+  }
+
+  .countdown-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 32px;
+    opacity: 0.8;
+  }
+
+  .countdown-grid {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    max-width: 600px;
+    margin: 0 auto 20px;
+  }
+
+  .countdown-block {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(200,151,58,0.25);
+    border-radius: 8px;
+    padding: 20px 28px;
+    min-width: 100px;
+    flex: 1;
+    max-width: 130px;
+  }
+
+  .countdown-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .countdown-unit {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .countdown-sep {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    line-height: 1;
+    align-self: center;
+    padding-top: 4px;
+    opacity: 0.6;
+  }
+
+  #countdown-done {
+    display: none;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 2rem;
+    color: var(--gold-light);
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 96px 24px; }
+
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--brown);
+    margin-bottom: 16px;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .section-divider {
+    width: 56px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 32px;
+    opacity: 0.6;
+  }
+
+  .section-body {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    max-width: 560px;
+  }
+
+  /* ─── EVENT DETAILS ─── */
+  .details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 56px;
+  }
+
+  .detail-card {
+    background: var(--warm-white);
+    border: 1px solid rgba(200,151,58,0.2);
+    border-radius: 8px;
+    padding: 32px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .detail-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 24px rgba(200,151,58,0.12);
+  }
+
+  .detail-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(200,151,58,0.12);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+
+  .detail-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 6px;
+  }
+
+  .detail-content p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ─── VIDEO ─── */
+  .video-section {
+    background: var(--brown);
+    padding: 96px 24px;
+  }
+
+  .video-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .video-inner .section-tag { color: var(--gold-light); }
+  .video-inner .section-title { color: var(--warm-white); }
+  .video-inner .section-body { color: rgba(255,255,255,0.55); margin: 0 auto 40px; }
+  .video-inner .section-divider { margin: 0 auto 32px; }
+
+  .video-frame {
+    position: relative;
+    padding-bottom: 56.25%;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(200,151,58,0.2);
+  }
+
+  .video-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .video-play-btn {
+    width: 72px;
+    height: 72px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .video-play-btn:hover { transform: scale(1.08); background: var(--gold-dark); }
+
+  .video-play-btn svg { margin-left: 4px; }
+
+  .video-caption {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.4);
+    font-style: italic;
+  }
+
+  /* ─── MEMORY WALL ─── */
+  .memory-section {
+    background: var(--warm-white);
+    padding: 96px 24px;
+  }
+
+  .memory-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .memory-header .section-title { display: block; }
+  .memory-header .section-divider { margin: 0 auto 16px; }
+
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .memory-card {
+    background: var(--cream);
+    border: 1px solid rgba(200,151,58,0.18);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .memory-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(61,43,31,0.12);
+  }
+
+  .memory-photo {
+    height: 180px;
+    background: linear-gradient(135deg, rgba(200,151,58,0.18) 0%, rgba(168,123,90,0.15) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .memory-photo-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(61,43,31,0.3));
+  }
+
+  .memory-year {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    font-style: italic;
+    color: rgba(255,255,255,0.7);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .memory-body {
+    padding: 20px;
+  }
+
+  .memory-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--brown);
+    line-height: 1.65;
+    margin-bottom: 12px;
+  }
+
+  .memory-quote::before { content: '\201C'; }
+  .memory-quote::after { content: '\201D'; }
+
+  .memory-name {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* ─── RSVP FORM ─── */
+  .rsvp-section {
+    background: var(--cream);
+    padding: 96px 24px;
+  }
+
+  .rsvp-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 72px;
+    align-items: start;
+  }
+
+  .rsvp-left .section-body { margin-bottom: 32px; }
+
+  .rsvp-aside {
+    background: var(--warm-white);
+    border: 1px solid rgba(200,151,58,0.2);
+    border-radius: 8px;
+    padding: 24px;
+    margin-top: 32px;
+  }
+
+  .rsvp-aside h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 12px;
+  }
+
+  .rsvp-aside ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .rsvp-aside li {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .rsvp-aside li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .form-card {
+    background: var(--warm-white);
+    border: 1px solid rgba(200,151,58,0.25);
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 4px 40px rgba(61,43,31,0.06);
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 6px;
+  }
+
+  .form-sub {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .form-row .form-group { margin-bottom: 0; }
+
+  label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--brown-mid);
+  }
+
+  input, select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(168,123,90,0.35);
+    border-radius: 6px;
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    color: var(--brown);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input::placeholder { color: var(--brown-light); opacity: 0.5; }
+
+  input:focus, select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(200,151,58,0.12);
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A87B5A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--gold);
+    color: var(--warm-white);
+    border: none;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 8px;
+  }
+
+  .submit-btn:hover { background: var(--gold-dark); transform: translateY(-1px); }
+  .submit-btn:active { transform: translateY(0); }
+
+  #form-success {
+    display: none;
+    text-align: center;
+    padding: 24px 0;
+  }
+
+  #form-success .success-icon {
+    width: 56px;
+    height: 56px;
+    background: rgba(200,151,58,0.12);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 24px;
+  }
+
+  #form-success h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--brown);
+    margin-bottom: 8px;
+  }
+
+  #form-success p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    padding: 56px 48px 32px;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--gold-light);
+    letter-spacing: 0.02em;
+    margin-bottom: 10px;
+  }
+
+  .footer-tagline {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.35);
+    max-width: 260px;
+    line-height: 1.6;
+  }
+
+  .footer-links h4 {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .footer-links ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.45);
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-bottom p {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.22);
+  }
+
+  .footer-ornament {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200,151,58,0.4), transparent);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .fade-up:nth-child(1) { animation-delay: 0.1s; }
+  .fade-up:nth-child(2) { animation-delay: 0.25s; }
+  .fade-up:nth-child(3) { animation-delay: 0.4s; }
+  .fade-up:nth-child(4) { animation-delay: 0.55s; }
+  .fade-up:nth-child(5) { animation-delay: 0.7s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+
+    .details-grid { grid-template-columns: 1fr; gap: 16px; }
+
+    .memory-grid { grid-template-columns: 1fr; max-width: 420px; }
+
+    .rsvp-inner { grid-template-columns: 1fr; gap: 40px; }
+
+    .form-row { grid-template-columns: 1fr; }
+
+    .form-card { padding: 28px 20px; }
+
+    footer { padding: 48px 20px 28px; }
+    .footer-top { flex-direction: column; }
+  }
+
+  @media (max-width: 640px) {
+    .memory-grid { grid-template-columns: 1fr; }
+    .countdown-grid { gap: 6px; }
+    .countdown-block { padding: 16px 14px; min-width: 72px; }
+    .countdown-num { font-size: 2.2rem; }
+    .countdown-sep { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Class of '05 Reunion</div>
+  <ul class="nav-links">
+    <li><a href="#details">Details</a></li>
+    <li><a href="#memories">Memories</a></li>
+    <li><a href="#video">Message</a></li>
+    <li><a href="#rsvp" class="nav-cta">RSVP Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-eyebrow fade-up">Class of 2005 · 20th Anniversary</div>
+  <div class="hero-ornament fade-up"></div>
+  <h1 class="hero-title fade-up">Together<br><em>Again</em></h1>
+  <p class="hero-subtitle fade-up">Twenty years. Countless memories. One night to relive them all.</p>
+  <div class="hero-meta fade-up">
+    <span>📅 October 18, 2025</span>
+    <span class="dot"></span>
+    <span>🕖 7:00 PM</span>
+    <span class="dot"></span>
+    <span>📍 The Grand Ballroom, Kurnool</span>
+  </div>
+  <div class="hero-buttons fade-up">
+    <a href="#rsvp" class="btn-primary">Reserve My Spot</a>
+    <a href="#details" class="btn-outline">View Details</a>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<div class="countdown-section">
+  <p class="countdown-label">Counting down to the reunion</p>
+  <div class="countdown-grid" id="countdown-grid">
+    <div class="countdown-block">
+      <span class="countdown-num" id="cd-days">—</span>
+      <span class="countdown-unit">Days</span>
+    </div>
+    <span class="countdown-sep">:</span>
+    <div class="countdown-block">
+      <span class="countdown-num" id="cd-hours">—</span>
+      <span class="countdown-unit">Hours</span>
+    </div>
+    <span class="countdown-sep">:</span>
+    <div class="countdown-block">
+      <span class="countdown-num" id="cd-mins">—</span>
+      <span class="countdown-unit">Minutes</span>
+    </div>
+    <span class="countdown-sep">:</span>
+    <div class="countdown-block">
+      <span class="countdown-num" id="cd-secs">—</span>
+      <span class="countdown-unit">Seconds</span>
+    </div>
+  </div>
+  <p id="countdown-done">🎉 It's Reunion Day! See you tonight!</p>
+</div>
+
+<!-- EVENT DETAILS -->
+<section id="details">
+  <div class="section-inner">
+    <span class="section-tag">Event Details</span>
+    <h2 class="section-title">Everything you need<br>to <em>know</em></h2>
+    <div class="section-divider"></div>
+    <p class="section-body">A carefully crafted evening designed to reconnect, reminisce, and celebrate the incredible journeys of the Class of 2005.</p>
+
+    <div class="details-grid">
+      <div class="detail-card">
+        <div class="detail-icon">📅</div>
+        <div class="detail-content">
+          <h3>Date & Time</h3>
+          <p>Saturday, October 18, 2025<br>Doors open at 6:30 PM<br>Program begins at 7:00 PM</p>
+        </div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-icon">📍</div>
+        <div class="detail-content">
+          <h3>Venue</h3>
+          <p>The Grand Ballroom<br>42 Lakeside Avenue, Kurnool<br>Andhra Pradesh — 518 001</p>
+        </div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-icon">👔</div>
+        <div class="detail-content">
+          <h3>Dress Code</h3>
+          <p>Smart Casual to Semi-Formal<br>Bring your best 2005 style — or leave it in the past!</p>
+        </div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-icon">🍽️</div>
+        <div class="detail-content">
+          <h3>Schedule Highlights</h3>
+          <p>Welcome cocktails · Gala dinner<br>Slideshow of memories · Awards night<br>Dance floor open till midnight</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMORY WALL -->
+<section class="memory-section" id="memories">
+  <div class="section-inner">
+    <div class="memory-header">
+      <span class="section-tag">Memory Wall</span>
+      <h2 class="section-title">Then &amp; <em>Now</em></h2>
+      <div class="section-divider"></div>
+      <p class="section-body" style="margin: 0 auto; text-align:center; max-width:520px;">Voices from our classmates — what they're most excited to revisit, relive, and celebrate.</p>
+    </div>
+    <div class="memory-grid">
+      <div class="memory-card">
+        <div class="memory-photo" style="background: linear-gradient(135deg, #E8C07A 0%, #C8973A 100%);">
+          <div class="memory-photo-overlay"></div>
+          <span class="memory-year">'05</span>
+        </div>
+        <div class="memory-body">
+          <p class="memory-quote">I still think about those Friday lunches under the mango tree. Twenty years later and I can still hear the laughter.</p>
+          <span class="memory-name">Priya M. · Science Batch</span>
+        </div>
+      </div>
+      <div class="memory-card">
+        <div class="memory-photo" style="background: linear-gradient(135deg, #A87B5A 0%, #6B4C35 100%);">
+          <div class="memory-photo-overlay"></div>
+          <span class="memory-year">'05</span>
+        </div>
+        <div class="memory-body">
+          <p class="memory-quote">The annual day drama rehearsals that turned into full-blown friendships — some of which I still carry today.</p>
+          <span class="memory-name">Rahul K. · Commerce Batch</span>
+        </div>
+      </div>
+      <div class="memory-card">
+        <div class="memory-photo" style="background: linear-gradient(135deg, #6B7B5E 0%, #3D4D32 100%);">
+          <div class="memory-photo-overlay"></div>
+          <span class="memory-year">'05</span>
+        </div>
+        <div class="memory-body">
+          <p class="memory-quote">I'm most excited to simply look around the room and see how far we've all come. We were just kids then.</p>
+          <span class="memory-name">Deepa R. · Arts Batch</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO SECTION -->
+<div class="video-section" id="video">
+  <div class="video-inner">
+    <span class="section-tag">A Message For You</span>
+    <h2 class="section-title" style="color: var(--warm-white);">Words From<br>Your <em style="color: var(--gold-light);">Classmates</em></h2>
+    <div class="section-divider" style="margin: 0 auto 20px;"></div>
+    <p class="section-body">A short message from the organizing committee and a few familiar faces who couldn't wait until October.</p>
+    <div class="video-frame">
+      <div class="video-placeholder">
+        <div class="video-play-btn">
+          <svg width="22" height="26" viewBox="0 0 22 26" fill="none">
+            <path d="M2 2L20 13L2 24V2Z" fill="white" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="video-caption">Your welcome video will appear here</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RSVP FORM -->
+<section class="rsvp-section" id="rsvp">
+  <div class="rsvp-inner">
+
+    <div class="rsvp-left">
+      <span class="section-tag">Reserve Your Spot</span>
+      <h2 class="section-title">Say you'll<br><em>be there</em></h2>
+      <div class="section-divider"></div>
+      <p class="section-body">Seats are limited. Fill in your details below to confirm your place at the most anticipated evening of 2025.</p>
+      <div class="rsvp-aside">
+        <h4>What's Included</h4>
+        <ul>
+          <li>Welcome drinks on arrival</li>
+          <li>Three-course gala dinner</li>
+          <li>Live music & dance floor</li>
+          <li>Yearbook & memory booklet</li>
+          <li>Photo booth with props</li>
+          <li>Class of 2005 keepsake gift</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3 class="form-title">RSVP Form</h3>
+      <p class="form-sub">We can't wait to see you. Takes less than a minute.</p>
+
+      <form id="rsvp-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" name="firstName" placeholder="Priya" required>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" name="lastName" placeholder="Mehra" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="priya@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+        </div>
+        <div class="form-group">
+          <label for="batch">Graduating Class / Batch</label>
+          <select id="batch" name="graduatingClass" required>
+            <option value="" disabled selected>Select your batch</option>
+            <option value="Science 2005">Science — 2005</option>
+            <option value="Commerce 2005">Commerce — 2005</option>
+            <option value="Arts 2005">Arts — 2005</option>
+            <option value="Other">Other / Not Sure</option>
+          </select>
+        </div>
+        <button type="submit" class="submit-btn">Confirm My RSVP →</button>
+      </form>
+
+      <div id="form-success">
+        <div class="success-icon">🎉</div>
+        <h3>You're on the list!</h3>
+        <p>We've received your RSVP. A confirmation will be sent to your email shortly. Can't wait to see you in October!</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Class of 2005 Reunion</div>
+        <p class="footer-tagline">Twenty years of stories, ready to be shared in one unforgettable evening.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#details">Event Details</a></li>
+          <li><a href="#memories">Memory Wall</a></li>
+          <li><a href="#video">Welcome Message</a></li>
+          <li><a href="#rsvp">RSVP Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:reunion2025@example.com">reunion2025@example.com</a></li>
+          <li><a href="#">+91 98765 00000</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-ornament"></div>
+    <div class="footer-bottom" style="margin-top:24px;">
+      <p>© 2025 Class Reunion Committee. Made with love for the Class of 2005.</p>
+      <p>Together Again · October 18, 2025</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ─── COUNTDOWN ───
+  const reunionDate = new Date('2025-10-18T19:00:00');
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = reunionDate - now;
+
+    if (diff <= 0) {
+      document.getElementById('countdown-grid').style.display = 'none';
+      document.getElementById('countdown-done').style.display = 'block';
+      return;
+    }
+
+    const days  = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins  = Math.floor((diff % 3600000) / 60000);
+    const secs  = Math.floor((diff % 60000) / 1000);
+
+    document.getElementById('cd-days').textContent  = days;
+    document.getElementById('cd-hours').textContent = pad(hours);
+    document.getElementById('cd-mins').textContent  = pad(mins);
+    document.getElementById('cd-secs').textContent  = pad(secs);
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ─── RSVP FORM ───
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    const data = {
+      firstName:      document.getElementById('fname').value,
+      lastName:       document.getElementById('lname').value,
+      email:          document.getElementById('email').value,
+      phone:          document.getElementById('phone').value,
+      graduatingClass: document.getElementById('batch').value,
+      timestamp:      new Date().toISOString()
+    };
+
+    // ── GOOGLE SHEETS INTEGRATION ──
+    // Replace the URL below with your deployed Google Apps Script Web App URL
+    // To set up: Tools → Apps Script → paste the script from the README → Deploy
+    const APPS_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+
+    if (APPS_SCRIPT_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+      fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+    }
+
+    // Show success state
+    document.getElementById('rsvp-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+
+    console.log('RSVP submitted:', data);
+  }
+
+  // ─── SCROLL ANIMATIONS ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        entry.target.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.detail-card, .memory-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
